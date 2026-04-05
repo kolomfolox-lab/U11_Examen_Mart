@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ post.title }}</title>
+</head>
+<body>
+    <h1>{{ post.title }}</h1>
+    <p>{{ post.content }}</p>
+    {% if post.image %}
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" width="400">
+    {% endif %}
+    <p>Author: {{ post.author.username }}</p>
+    <p>Created: {{ post.created_at }}</p>
+
+    {% if request.user == post.author %}
+        <a href="#">Edit</a>
+        <a href="#">Delete</a>
+    {% endif %}
+
+    <hr>
+    <h2>Comments</h2>
+
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'post:add_comment' post.id %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Add Comment</button>
+        </form>
+    {% else %}
+        <p><a href="{% url 'accounts:login' %}">Login</a> to comment.</p>
+    {% endif %}
+
+    <ul>
+        {% for comment in comments %}
+            <li>
+                <strong>{{ comment.user.username }}</strong> - {{ comment.created_at }}
+                <p>{{ comment.text }}</p>
+            </li>
+        {% empty %}
+            <li>No comments yet.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

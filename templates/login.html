@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+    <h1>Login</h1>
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Username">
+        <input type="password" name="password" placeholder="Password">
+        <button type="submit">Login</button>
+    </form>
+    <a href="{% url 'accounts:second_google_redirect' %}">Google bilan kirish</a>
+    <p>Don't have an account? <a href="{% url 'accounts:register' %}">Register</a></p>
+</body>
+</html>
